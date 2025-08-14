@@ -1,0 +1,110 @@
+ /* ส่วนของ Header และ Navigation */
+        .header-top {
+            background-color: #ff6600;
+            color: #fff;
+            padding: 10px 0;
+        }
+        .navbar-custom {
+            background-color: #333;
+            padding: 15px 0;
+        }
+        .navbar-custom .navbar-nav .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+        .navbar-custom .navbar-nav .nav-link:hover {
+            color: #ff6600 !important;
+        }
+
+        /* ส่วนของ Carousel - แสดงข้อมูลสำคัญและรูปภาพหลัก */
+        .carousel-item {
+            height: 300px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+        }
+        .carousel-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+            width: 90%;
+            max-width: 1100px;
+        }
+        .ranking-badge {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1;
+        }
+
+        /* ส่วนของ Tab Navigation - เมนูหมวดหมู่ข้อมูล */
+        .tab-section {
+            background-color: #f8f9fa;
+            padding: 40px 0;
+        }
+        .nav-tabs-custom {
+            border-bottom: 3px solid #ff6600;
+            margin-bottom: 30px;
+        }
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: #666;
+            font-weight: 600;
+            padding: 15px 30px;
+            margin-right: 10px;
+        }
+        .nav-tabs-custom .nav-link.active {
+            background-color: #ff6600;
+            color: #fff;
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* ส่วนของ Cards - แสดงข้อมูลรายละเอียดในแต่ละหมวดหมู่ */
+        .card-custom {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+        .card-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* ส่วนของ Footer */
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        .footer h5 {
+            color: #ff6600;
+            margin-bottom: 20px;
+        }
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        .footer a:hover { color: #ff6600; }
+
+        /* ปรับแต่งสำหรับมือถือ */
+        @media (max-width: 575.98px) {
+            .ranking-badge { font-size: 3rem; }
+            .carousel-item { height: 420px; }
+        }

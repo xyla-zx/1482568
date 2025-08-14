@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        /* ส่วน Header สีส้ม */
+        .top-header {
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .logo-section {
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            padding: 15px 0;
+        }
+        
+        .logo-section .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-section h1 {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        /* ส่วน Navigation */
+        .main-nav {
+            background-color: #4a4a4a;
+            padding: 0;
+        }
+        
+        .main-nav .nav-link {
+            color: white !important;
+            padding: 12px 20px;
+            border-right: 1px solid #666;
+            font-size: 14px;
+        }
+        
+        .main-nav .nav-link:hover {
+            background-color: #666;
+        }
+        
+        /* ส่วน Banner หลัก */
+        .main-banner {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            padding: 30px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .award-badge {
+            background: #f39c12;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+        
+        .year-badges {
+            margin-top: 15px;
+        }
+        
+        .year-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin: 0 3px;
+            display: inline-block;
+        }
+        
+        .banner-image {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        
+        /* ส่วนเมนูหลัก 4 หมวด */
+        .main-categories {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .category-item {
+            text-align: center;
+            padding: 15px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .category-item:hover {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .category-item i {
+            font-size: 24px;
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+        
+        /* ส่วนข่าวสาร */
+        .news-section {
+            padding: 40px 0;
+        }
+        
+        .news-card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-card img {
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .news-card .card-body {
+            padding: 15px;
+        }
+        
+        .news-card h5 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        
+        .news-card .card-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .news-date {
+            background: #ff6b35;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            float: right;
+        }
+        
+        /* ส่วนลิงค์ข้าง */
+        .sidebar-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-section h5 {
+            color: #ff6b35;
+            font-weight: bold;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-link {
+            color: #333;
+            text-decoration: none;
+            padding: 8px 0;
+            display: block;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .sidebar-link:hover {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        /* ส่วนไอคอนบริการ */
+        .services-section {
+            background: #f8f9fa;
+            padding: 40px 0;
+        }
+        
+        .service-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-item i {
+            font-size: 36px;
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+        
+        .service-item h6 {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* ส่วน Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 0 20px 0;
+        }
+        
+        .footer h6 {
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            background: #34495e;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .banner-content h2 {
+                font-size: 22px;
+            }
+            
+            .award-badge {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            
+            .main-nav .nav-link {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ส่วน Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <span>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</span>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="#" class="text-white me-3"><i class="fas fa-user"></i> ระบบสมาชิก</a>
+                    <a href="#" class="text-white me-3"><i class="fas fa-envelope"></i> ติดต่อ</a>
+                    <a href="#" class="text-white"><i class="fas fa-search"></i> ค้นหา</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วน Logo และชื่อมหาวิทยาลัย -->
+    <div class="logo-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-1">
+                    <div class="logo">
+                        <img src="https://via.placeholder.com/60x60/ff6b35/white?text=LOGO" alt="KMUTNB Logo" class="img-fluid rounded-circle">
+                    </div>
+                </div>
+                <div class="col-md-11">
+                    <h1>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ<br>
+                        <small>King Mongkut's University of Technology North Bangkok</small></h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วน Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav">
+                <li class="nav-item"><a class="nav-link" href="#">หน้าแรก</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">เกี่ยวกับ KMUTNB</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">คณะและหลักสูตร</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">นักศึกษาปัจจุบัน</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">วิจัยและพัฒนานวัตกรรม</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">บริการ</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">ข่วงสารและกิจกรรม</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ส่วน Banner หลัก -->
+    <section class="main-banner">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="banner-content">
+                        <h2>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (มจพ.)</h2>
+                        <div class="award-badge">ได้รับรางวัลเยี่ยมองค์กรโปร่งใส ครั้งที่ 11 (NACC Integrity Awards)</div>
+                        <p class="mt-3">โดย มจพ. ได้รับรางวัลเยี่ยมองค์กรโปร่งใสเป็น <strong>ปีที่ 6</strong></p>
+                        <div class="year-badges">
+                            <span class="year-badge">พ.ศ. 2557</span>
+                            <span class="year-badge">2558</span>
+                            <span class="year-badge">2559</span>
+                            <span class="year-badge">2560</span>
+                            <span class="year-badge">2561</span>
+                            <span class="year-badge">และ 2565</span>
+                        </div>
+                        <p class="mt-2"><small>จากสำนักงานคณะกรรมการป้องกันและปราบปรามการทุจริตแห่งชาติ (สำนักงาน ป.ป.ช.)</small></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://via.placeholder.com/400x250/8e44ad/white?text=Award+Ceremony" alt="Award Ceremony" class="banner-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเมนูหมวดหมู่หลัก 4 หมวด -->
+    <section class="main-categories">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <a href="#" class="category-item">
+                        <i class="fas fa-home d-block"></i>
+                        <div>ภาควิชา/สาขา</div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="#" class="category-item">
+                        <i class="fas fa-graduation-cap d-block"></i>
+                        <div>การรับศึกษา</div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="#" class="category-item">
+                        <i class="fas fa-user d-block"></i>
+                        <div>สำหรับนักศึกษา</div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="#" class="category-item">
+                        <i class="fas fa-cog d-block"></i>
+                        <div>ระบบสารสนเทศ</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนเนื้อหาหลัก -->
+    <section class="news-section">
+        <div class="container">
+            <div class="row">
+                <!-- ส่วนข่าวสารหลัก -->
+                <div class="col-md-9">
+                    <div class="row">
+                        <!-- การ์ดข่าวสาร -->
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/ff6b35/white?text=News+1" class="card-img-top" alt="ข่าวสาร">
+                                <div class="card-body">
+                                    <span class="news-date">18/08/2565</span>
+                                    <h5 class="card-title">ประกาศรายชื่อนักศึกษาที่ได้รับทุนการศึกษา</h5>
+                                    <p class="card-text">มหาวิทยาลัยฯ ประกาศรายชื่อนักศึกษาที่ได้รับทุนการศึกษา ประจำปีการศึกษา 2565</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/8e44ad/white?text=News+2" class="card-img-top" alt="ข่าวสาร">
+                                <div class="card-body">
+                                    <span class="news-date">15/08/2565</span>
+                                    <h5 class="card-title">การประชุมคณะกรรมการบริหารมหาวิทยาลัย</h5>
+                                    <p class="card-text">ประชุมคณะกรรมการบริหารมหาวิทยาลัย ครั้งที่ 8/2565 เมื่อวันที่ 15 สิงหาคม 2565</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/e74c3c/white?text=News+3" class="card-img-top" alt="ข่าวสาร">
+                                <div class="card-body">
+                                    <span class="news-date">12/08/2565</span>
+                                    <h5 class="card-title">งานแนะแนวการศึกษาต่อ</h5>
+                                    <p class="card-text">จัดงานแนะแนวการศึกษาต่อในระดับอุดมศึกษา สำหรับนักเรียนชั้น ม.6</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/27ae60/white?text=News+4" class="card-img-top" alt="ข่าวสาร">
+                                <div class="card-body">
+                                    <span class="news-date">10/08/2565</span>
+                                    <h5 class="card-title">กิจกรรมพัฒนานักศึกษา</h5>
+                                    <p class="card-text">จัดกิจกรรมพัฒนาทักษะและศักยภาพนักศึกษา เพื่อเตรียมความพร้อมสู่การทำงาน</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/f39c12/white?text=Certificate" class="card-img-top" alt="ใบรับรอง">
+                                <div class="card-body">
+                                    <span class="news-date">08/08/2565</span>
+                                    <h5 class="card-title">รับรองคุณภาพการศึกษา</h5>
+                                    <p class="card-text">มหาวิทยาลัยได้รับการรับรองคุณภาพการศึกษาระดับสถาบัน</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/9b59b6/white?text=Research" class="card-img-top" alt="งานวิจัย">
+                                <div class="card-body">
+                                    <span class="news-date">05/08/2565</span>
+                                    <h5 class="card-title">ผลงานวิจัยเด่น</h5>
+                                    <p class="card-text">นำเสนอผลงานวิจัยเด่นของมหาวิทยาลัย ที่ได้รับการยอมรับในระดับนานาชาติ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/34495e/white?text=Conference" class="card-img-top" alt="ประชุม">
+                                <div class="card-body">
+                                    <span class="news-date">03/08/2565</span>
+                                    <h5 class="card-title">การประชุมวิชาการระดับชาติ</h5>
+                                    <p class="card-text">จัดการประชุมวิชาการระดับชาติ เรื่องเทคโนโลยีและนวัตกรรม</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card news-card">
+                                <img src="https://via.placeholder.com/350x180/e67e22/white?text=Achievement" class="card-img-top" alt="รางวัล">
+                                <div class="card-body">
+                                    <span class="news-date">01/08/2565</span>
+                                    <h5 class="card-title">รางวัลเกียรติยศ</h5>
+                                    <p class="card-text">นักศึกษาและอาจารย์ได้รับรางวัลเกียรติยศด้านเทคโนโลยี</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มโหลดเพิ่มเติม -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary">ข่าวสารเพิ่มเติม</button>
+                    </div>
+                </div>
+
+                <!-- ส่วน Sidebar ด้านขวา -->
+                <div class="col-md-3">
+                    <!-- ข้อมูลข่าวจาก มจพ. -->
+                    <div class="sidebar-section">
+                        <h5><i class="fas fa-newspaper"></i> ข่าวสารจาก มจพ.</h5>
+                        <a href="#" class="sidebar-link">ข่าวประชาสัมพันธ์</a>
+                        <a href="#" class="sidebar-link">ภาพหลังเหตุการณ์สำคัญ ซีเลโมนีของกองทัพอากาศ</a>
+                        <a href="#" class="sidebar-link">การแข่งขันกีฬาระหว่างหน่วยงาน</a>
+                        <a href="#" class="sidebar-link">มจพ. ข่าวนักศึกษา ครอบครัว 96/5 - ครัว 74/6 นสพ. สยาม วอล ลีก 4 ใหม่</a>
+                        <a href="#" class="sidebar-link">มจพ. ข่าวนักศึกษา ครอบครัว 96/5 - ครัว 74/6 นสพ. เดลินิวส์ วอล ลีก 4 ใหม่</a>
+                        
+                        <div class="text-center mt-3">
+                            <button class="btn btn-outline-secondary btn-sm">ข่าวสารเพิ่มเติม</button>
+                        </div>
+                    </div>
+
+                    <!-- วิดีโอไฮไลท์จาก มจพ. -->
+                    <div class="sidebar-section">
+                        <h5><i class="fas fa-play-circle"></i> วิดีโอไฮไลท์จาก มจพ.</h5>
+                        
+                        <div class="mb-3">
+                            <img src="https://via.placeholder.com/250x140/e74c3c/white?text=Video+1" class="img-fluid rounded" alt="Video">
+                            <p class="mt-2 mb-0" style="font-size: 13px;">ชมทัศนคติ "บทบาทหน้าที่" ของประธาน ม</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <img src="https://via.placeholder.com/250x140/27ae60/white?text=Video+2" class="img-fluid rounded" alt="Video">
+                            <p class="mt-2 mb-0" style="font-size: 13px;">ภาพเหตุการณ์สำคัญในวันที่ผ่านมา</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <img src="https://via.placeholder.com/250x140/8e44ad/white?text=Video+3" class="img-fluid rounded" alt="Video">
+                            <p class="mt-2 mb-0" style="font-size: 13px;">กิจกรรมพิเศษของมหาวิทยาลัย</p>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <button class="btn btn-outline-secondary btn-sm">วิดีโอเพิ่มเติม</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนบริการต่างๆ -->
+    <section class="services-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-2 col-4">
+                    <div class="service-item">
+                        <i class="fas fa-book"></i>
+                        <h6>ข้อมูลหลักสูตร</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-4">
+                    <div class="service-item">
+                        <i class="fas fa-desktop"></i>
+                        <h6>บริการออนไลน์</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-4">
+                    <div class="service-item">
+                        <i class="fas fa-award"></i>
+                        <h6>Green University</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-4">
+                    <div class="service-item">
+                        <i class="fas fa-handshake"></i>
+                        <h6>ความร่วมมือด้านการศึกษา</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-4">
+                    <div class="service-item">
+                        <i class="fas fa-microscope"></i>
+                        <h6>STEM Education Center</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-4">
+                    <div class="service-item">
+                        <i class="fas fa-tv"></i>
+                        <h6>KGTV</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วน Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6>ช่องทางการติดต่อ</h6>
+                    <p><i class="fas fa-map-marker-alt"></i> มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ<br>
+                    1518 ถนนประชาราษฎร์ 1 แขวงวงศ์สว่าง เขตบางซื่อ กรุงเทพมหานคร 10800</p>
+                    <p><i class="fas fa-phone"></i> โทรศัพท์: +66 2 587-4300</p>
+                    <p><i class="fas fa-envelope"></i> อีเมล: contact@kmutnb.ac.th</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>ลิงค์ที่เกี่ยวข้อง</h6>
+                    <div class="row">
+                        <div class="col-6">
+                            <a href="#" class="d-block">เกี่ยวกับ มจพ.</a>
+                            <a href="#" class="d-block">ข่าวประชาสัมพันธ์</a>
+                            <a href="#" class="d-block">บริการ</a>

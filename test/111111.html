@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        
+        .top-header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            padding: 10px 0;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+        
+        .university-name {
+            color: white;
+            font-size: 16px;
+            font-weight: 300;
+        }
+        
+        .lang-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .lang-btn {
+            padding: 2px 8px;
+            border: 1px solid #fff;
+            background: transparent;
+            color: #fff;
+            font-size: 12px;
+            text-decoration: none;
+        }
+        
+        .lang-btn.active {
+            background: #fff;
+            color: #ff6b35;
+        }
+        
+        .main-nav {
+            background: #2d2d2d;
+            padding: 0;
+        }
+        
+        .nav-item {
+            border-right: 1px solid #444;
+        }
+        
+        .nav-link {
+            color: #fff !important;
+            padding: 15px 20px !important;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #ff6b35 !important;
+            color: #fff !important;
+        }
+        
+        .hero-section {
+            background: #333;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .hero-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .hero-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+        
+        .hero-dot.active {
+            background: #ff6b35;
+        }
+        
+        .content-section {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            background: #ff6b35;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-bottom: 30px;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 22px 0 22px 10px;
+            border-color: transparent transparent transparent #ff6b35;
+        }
+        
+        .news-card {
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .news-image {
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 48px;
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-title {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .news-date {
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        .footer-section {
+            background: #1a1a1a;
+            padding: 40px 0;
+            border-top: 1px solid #444;
+        }
+        
+        .footer-title {
+            color: #ff6b35;
+            font-size: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff6b35;
+        }
+        
+        .footer-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #ff6b35;
+        }
+        
+        .video-section {
+            background: #2d2d2d;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .video-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .video-thumb {
+            width: 120px;
+            height: 80px;
+            background: #ff6b35;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+        }
+        
+        .video-info h5 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .video-info small {
+            color: #999;
+        }
+        
+        .bottom-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 0;
+            background: #1a1a1a;
+        }
+        
+        .bottom-icon {
+            text-align: center;
+            color: #ff6b35;
+        }
+        
+        .bottom-icon i {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .bottom-icon span {
+            font-size: 12px;
+            display: block;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="logo-section">
+                        <div class="logo">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="university-name">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</div>
+                            <small style="color: rgba(255,255,255,0.8);">KING MONGKUT'S UNIVERSITY OF TECHNOLOGY NORTH BANGKOK</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="d-flex justify-content-end align-items-center gap-3">
+                        <div class="lang-buttons">
+                            <a href="#" class="lang-btn active">TH</a>
+                            <a href="#" class="lang-btn">EN</a>
+                            <a href="#" class="lang-btn">CN</a>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="#" class="text-white"><i class="fas fa-user"></i> เข้าสู่ระบบ</a>
+                            <a href="#" class="text-white"><i class="fas fa-search"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#"><i class="fas fa-home"></i> หน้าแรก</a>
+                </div>
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#">เกี่ยวกับ KMUTNB</a>
+                </div>
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#">การศึกษา</a>
+                </div>
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#">งานวิจัย</a>
+                </div>
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#">วิเทศสัมพันธ์</a>
+                </div>
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#">บริการ</a>
+                </div>
+                <div class="nav-item col">
+                    <a class="nav-link text-center" href="#">ห้องสมุด</a>
+                </div>
+                <div class="nav-item col" style="border-right: none;">
+                    <a class="nav-link text-center" href="#">ITAX</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-nav">
+            <div class="hero-dot active"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+            <div class="hero-dot"></div>
+        </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content-section">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- News Section -->
+                <div class="col-md-3">
+                    <div class="section-title">
+                        <i class="fas fa-newspaper"></i> ข่าวประชาสัมพันธ์
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">ขอเชิญชวนผู้สนใจสมัคร ปริญญาเอก หลักสูตรปรัชญาดุษฎีบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ</div>
+                            <div class="news-date">30/01/2568</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">ขอแสดงความยินดีกับ ผศ.ดร.เรืองศักดิ์ เหล็กดี ที่ได้รับตำแหน่งศาสตราจารย์</div>
+                            <div class="news-date">28/01/2568</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities Section -->
+                <div class="col-md-3">
+                    <div class="section-title">
+                        <i class="fas fa-calendar-alt"></i> กิจกรรมต่างๆ
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">การประชุมคณะกรรมการบริหารมหาวิทยาลัย ครั้งที่ 1/2568</div>
+                            <div class="news-date">27/01/2568</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">พิธีลงนามบันทึกข้อตอกลงความร่วมมือทางวิชาการ กับบริษัท PTT</div>
+                            <div class="news-date">25/01/2568</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Section -->
+                <div class="col-md-3">
+                    <div class="section-title">
+                        <i class="fas fa-graduation-cap"></i> ด้านวิชาการ
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">หลักสูตรประกาศนียบัตรบัณฑิต สาขาวิชาการสอนภาษาอังกฤษ</div>
+                            <div class="news-date">24/01/2568</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">การจัดการเรียนการสอนแบบ Hybrid Learning ในยุค New Normal</div>
+                            <div class="news-date">22/01/2568</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Services Section -->
+                <div class="col-md-3">
+                    <div class="section-title">
+                        <i class="fas fa-user-graduate"></i> ด้านกิจการนิสิต
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">การแข่งขันกีฬามหาวิทยาลัยแห่งประเทศไทย ครั้งที่ 51</div>
+                            <div class="news-date">21/01/2568</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-title">โครงการจิตอาสาพัฒนาชุมชน "มจพ.รักษ์ชุมชน"</div>
+                            <div class="news-date">20/01/2568</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="section-title">
+                    ข่าวสารจาก มจพ.
+                </div>
+                <div class="video-section">
+                    <div class="video-item">
+                        <div class="video-thumb">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="video-info">
+                            <h5>การบรรยายพิเศษ เรื่อง "เทคโนโลยีปัญญาประดิษฐ์กับอนาคตของมนุษย์"</h5>
+                            <small>15 ม.ค. 2568</small>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-thumb">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="video-info">
+                            <h5>กิจกรรมวันเปิดบ้าน มจพ. 2568 "KMUTNB Open House"</h5>
+                            <small>10 ม.ค. 2568</small>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-thumb">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="video-info">
+                            <h5>พิธีมอบทุนการศึกษาเพื่อนิสิตผู้ขาดแคลนทุนทรัพย์</h5>
+                            <small>8 ม.ค. 2568</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="section-title">
+                    วิดีโอยอดนิยม มจพ.
+                </div>
+                <div class="video-section">
+                    <div class="video-item">
+                        <div class="video-thumb">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="video-info">
+                            <h5>สารคณบดีต้อนรับนิสิตใหม่ ประจำปีการศึกษา 2568</h5>
+                            <small>1.2M views</small>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-thumb">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="video-info">
+                            <h5>Innovation และ Startup จาก มจพ. สู่ระดับสากล</h5>
+                            <small>850K views</small>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <div class="video-thumb">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="video-info">
+                            <h5>เทคโนโลยี AI และ Machine Learning ในยุค 4.0</h5>
+                            <small>620K views</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Icons -->
+    <div class="bottom-icons">
+        <div class="bottom-icon">
+            <i class="fas fa-book-open"></i>
+            <span>ห้องสมุดกลาง</span>
+        </div>
+        <div class="bottom-icon">
+            <i class="fas fa-desktop"></i>
+            <span>บริการออนไลน์</span>
+        </div>
+        <div class="bottom-icon">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Green University</span>
+        </div>
+        <div class="bottom-icon">
+            <i class="fas fa-handshake"></i>
+            <span>ความร่วมมือด้านวิชาการ</span>
+        </div>
+        <div class="bottom-icon">
+            <i class="fas fa-microscope"></i>
+            <span>STEM Education Center</span>
+        </div>
+        <div class="bottom-icon">
+            <i class="fas fa-video"></i>
+            <span>KCTV</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="footer-title">ข้อมูล มจพ. พระนครเหนือ</div>
+                    <div class="mb-2">
+                        <a href="#" class="footer-link">เกี่ยวกับ มจพ.</a>
+                    </div>
+                    <div class="mb-2">
+                        <a href="#" class="footer-link">ข่าวสาร มจพ.</a>
+                    </div>
+                    <div class="mb-2">
+                        <a href="#" class="footer-link">กิจกรรม</a>
+                    </div>
+                    <div class="mb-2">
+                        <a href="#" class="footer-link">ติดต่อ มจพ.</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-title">ติดต่อสื่อสาร</div>
+                    <div class="mb-2">
+                        <i class="fas fa-map-marker-alt text-orange me-2"></i>
+                        มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ<br>
+                        1518 ถ.ประชาราษฎร์ 1 แขวงวงศ์สว่าง<br>
+                        เขตบางซื่อ กรุงเทพฯ 10800
+                    </div>
+                    <div class="mb-2">
+                        <i class="fas fa-phone text-orange me-2"></i>
+                        โทร. +66 2 587 4000
+                    </div>
+                    <div class="mb-2">
+                        <i class="fas fa-fax text-orange me-2"></i>
+                        แฟ็กซ์. +66 2 587 4001
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-title">ติดตาม มจพ.</div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <small style="color: #666;">
+                        Copyright © 2025 King Mongkut's University of Technology North Bangkok
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
